@@ -78,14 +78,17 @@ model = AutoModelForSequenceClassification.from_pretrained(MODEL_NAME, num_label
 # 4. データの前処理（トークナイズ）
 # ---------------------------------------------------------
 def preprocess_function(examples):
-    # テキストをモデルが処理できるトークンIDに変換します。
-    # max_lengthは実際のメールの長さに応じて調整（ここでは128）
-    return tokenizer(
+    # テキストをトークナイズ
+    inputs = tokenizer(
         examples["text"], 
         truncation=True, 
         padding="max_length", 
         max_length=128
     )
+    
+    inputs["label"] = [int(l) for l in examples["label"]]
+    
+    return inputs
 
 # 学習・評価データに前処理を適用
 tokenized_train = train_dataset.map(preprocess_function, batched=True)

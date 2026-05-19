@@ -1,0 +1,21 @@
+# PyTorch (CPU version)
+torch --index-url https://download.pytorch.org/whl/cpu
+
+# Reinforcement Learning Libraries
+stable-baselines3[extra]>=2.0.0
+gymnasium
+
+# Data Science & Plotting
+numpy
+pandas
+matplotlib
+
+# Utilities
+tqdm
+ffmpeg-python
+
+# Hugging Face Libraries
+transformers
+datasets
+sentencepiece
+accelerate

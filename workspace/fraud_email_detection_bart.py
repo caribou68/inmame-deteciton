@@ -8,6 +8,7 @@ import tokenizers.models
 original_unigram = tokenizers.models.Unigram
 
 from huggingface_hub import login
+import wandb
 
 class PatchedUnigram:
     def __new__(cls, *args, **kwargs):
@@ -35,6 +36,8 @@ from transformers import (
 )
 
 login()
+os.environ["WANDB_PROJECT"] = "bart_inmame_judgement"
+wandb.login()
 
 # ---------------------------------------------------------
 # 1. 設定
@@ -105,6 +108,8 @@ training_args = TrainingArguments(
     learning_rate=2e-5,              # 学習率
     weight_decay=0.01,               # 重み減衰（過学習防止）
     use_cpu=True,                    # GPUがない環境を想定して明示的にCPUを使用する場合はTrue（自動判定させるなら削除可）
+    report_to="wandb",
+    run_name="test"
 )
 
 # ---------------------------------------------------------
@@ -160,3 +165,5 @@ with torch.no_grad():
         
         print(f"メール: {email}")
         print(f"判定: {pred_label} (詐欺確率: {fraud_prob:.1%})\n")
+
+wandb.finish()

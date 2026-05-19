@@ -2,3 +2,5 @@
 hf_code.txt
 workspace/data/
 workspace/bart_fraud_model/
+workspace/.cache/
+workspace/wandb/

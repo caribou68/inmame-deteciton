@@ -7,6 +7,7 @@ from datasets import Dataset
 from sklearn.metrics import accuracy_score, precision_recall_fscore_support
 
 # --- Workaround for transformers Unigram TypeError ---
+from transformers import Trainer, TrainingArguments, EarlyStoppingCallback
 import tokenizers.models
 original_unigram = tokenizers.models.Unigram
 
@@ -139,17 +140,21 @@ tokenized_test = test_dataset.map(preprocess_function, batched=True)
 # ※警告が出ないよう、evaluation_strategyをeval_strategyに変更しています
 training_args = TrainingArguments(
     output_dir=OUTPUT_DIR,
-    num_train_epochs=1,              # 学習エポック数
+    num_train_epochs=15,              # 学習エポック数
     per_device_train_batch_size=2,   # 学習時のバッチサイズ
     per_device_eval_batch_size=2,    # 評価時のバッチサイズ
     eval_strategy="epoch",           # エポックごとに評価を実行
     save_strategy="epoch",           # エポックごとにモデルを保存
-    load_best_model_at_end=True,
+
     logging_dir="./logs",            # ログの保存先
     logging_steps=10,
     learning_rate=2e-5,              # 学習率
     weight_decay=0.01,               # 重み減衰（過学習防止）
     use_cpu=True,                    # GPUがない環境を想定して明示的にCPUを使用する場合はTrue（自動判定させるなら削除可）
+    
+    metric_for_best_model="eval_loss", # 評価基準をEval Lossにする
+    greater_is_better=False,         # Lossは小さいほど良いためFalse
+    
     report_to="wandb",
     run_name="test"
 )
@@ -163,6 +168,7 @@ trainer = Trainer(
     train_dataset=tokenized_train,
     eval_dataset=tokenized_eval,
     compute_metrics=compute_metrics,
+    callbacks=[EarlyStoppingCallback(early_stopping_patience=3)]
 )
 
 print("\n--- 学習を開始します ---")

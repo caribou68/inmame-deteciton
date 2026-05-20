@@ -109,6 +109,9 @@ tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
 # 分類用モデルのロード（2クラス分類用）
 model = AutoModelForSequenceClassification.from_pretrained(MODEL_NAME, num_labels=2)
 
+for param in model.base_model.parameters():
+    param.require_grad = False
+
 # ---------------------------------------------------------
 # 4. データの前処理（トークナイズ）
 # ---------------------------------------------------------

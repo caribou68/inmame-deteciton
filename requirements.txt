@@ -19,3 +19,5 @@ transformers
 datasets
 sentencepiece
 accelerate
+
+scikit-learn

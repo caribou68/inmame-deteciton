@@ -199,7 +199,7 @@ test_predictions = test_results.predictions[0] if isinstance(test_results.predic
 # より詳細なレポートを出力
 preds = np.argmax(test_predictions, axis=1)
 print("\n▼ 詳細な分類レポート ▼")
-print(classification_report(test_results.label_ids, preds, target_names=["正常メール", "詐欺メール"]))
+print(classification_report(test_results.label_ids, preds, target_names=["偽韻豆", "韻豆"]))
 
 print("\n--- テストデータの個別判定結果 ---")
 
@@ -216,20 +216,20 @@ for i in range(min(DISPLAY_COUNT, len(test_dataset))):
     text = test_dataset["text"][i]
     true_label_id = test_dataset["label"][i]
     
-    # クラス1（詐欺メール）の確率を取得
+    # クラス1（韻豆）の確率を取得
     fraud_prob = probabilities[i][1].item()
     
     # 確率から予測ラベルを決定
-    pred_label = "詐欺メール" if fraud_prob > 0.5 else "正常メール"
+    pred_label = "韻豆" if fraud_prob > 0.5 else "偽韻豆"
     # 実際の正解ラベル
-    actual_label = "詐欺メール" if true_label_id == 1 else "正常メール"
+    actual_label = "韻豆" if true_label_id == 1 else "偽韻豆"
     
     # 正解か不正解か分かりやすくマークをつける
     is_correct = "✅ 正解" if pred_label == actual_label else "❌ 誤検知/見逃し"
     
     print(f"[{is_correct}]")
-    print(f"本文: {text}")
-    print(f"正解: {actual_label} | 判定: {pred_label} (詐欺確率: {fraud_prob:.1%})")
+    print(f"セリフ: {text}")
+    print(f"正解: {actual_label} | 判定: {pred_label} (韻豆確率: {fraud_prob:.1%})")
     print("-" * 60)
 
 wandb.finish()

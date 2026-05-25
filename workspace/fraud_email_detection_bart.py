@@ -111,7 +111,7 @@ tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
 model = AutoModelForSequenceClassification.from_pretrained(MODEL_NAME, num_labels=2)
 
 for param in model.base_model.parameters():
-    param.require_grad = False
+    param.requires_grad = False
 
 # ---------------------------------------------------------
 # 4. データの前処理（トークナイズ）
@@ -154,6 +154,7 @@ training_args = TrainingArguments(
     
     metric_for_best_model="eval_loss", # 評価基準をEval Lossにする
     greater_is_better=False,         # Lossは小さいほど良いためFalse
+    load_best_model_at_end=True,
     
     report_to="wandb",
     run_name="test"

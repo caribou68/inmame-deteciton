@@ -77,7 +77,7 @@ wandb.login()
 MODEL_NAME = "ku-nlp/bart-base-japanese" 
 
 # ファインチューニング後のモデル保存先ディレクトリ
-OUTPUT_DIR = "./bart_fraud_model"
+OUTPUT_DIR = "./bart_inmame_model"
 
 # ---------------------------------------------------------
 # 2. データの準備（ダミーデータ）

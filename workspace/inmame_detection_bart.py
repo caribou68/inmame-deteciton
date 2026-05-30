@@ -148,7 +148,7 @@ training_args = TrainingArguments(
 
     logging_dir="./logs",            # ログの保存先
     logging_steps=10,
-    learning_rate=2e-5,              # 学習率
+    learning_rate=2e-6,              # 学習率
     weight_decay=0.01,               # 重み減衰（過学習防止）
     use_cpu=True,                    # GPUがない環境を想定して明示的にCPUを使用する場合はTrue（自動判定させるなら削除可）
     

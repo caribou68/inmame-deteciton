@@ -146,7 +146,6 @@ training_args = TrainingArguments(
     eval_strategy="epoch",           # エポックごとに評価を実行
     save_strategy="epoch",           # エポックごとにモデルを保存
 
-    logging_dir="./logs",            # ログの保存先
     logging_steps=10,
     learning_rate=2e-6,              # 学習率
     weight_decay=0.01,               # 重み減衰（過学習防止）
